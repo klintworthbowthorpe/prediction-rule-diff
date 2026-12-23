@@ -1,0 +1,1 @@
+{"name":"prediction-rule-diff","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"test":"node --test","demo":"node diff.mjs fed-dec-2026"}}
