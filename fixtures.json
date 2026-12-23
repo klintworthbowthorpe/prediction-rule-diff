@@ -1,0 +1,23 @@
+[
+{"id":"fractional-hike","label":"SYNTHETIC_DEMO_ONLY","left":{"rateMapping":"ceil25"},"right":{"rateMapping":"exact25"},"counterexamples":{"rateMapping":"A 12.5 bps hike reaches the 25 bps bracket only under the first rule."}},
+{"id":"boundary","label":"SYNTHETIC_DEMO_ONLY","left":{"threshold":">=100"},"right":{"threshold":">100"},"counterexamples":{"threshold":"Exactly 100 qualifies under the first rule only."}},
+{"id":"deadline-zone","label":"SYNTHETIC_DEMO_ONLY","left":{"timeZone":"UTC"},"right":{"timeZone":"America/New_York"},"counterexamples":{"timeZone":"An observation at 01:00 UTC on the following day can still be on the prior local date."}},
+{"id":"deadline-inclusive","label":"SYNTHETIC_DEMO_ONLY","left":{"cutoff":"inclusive"},"right":{"cutoff":"exclusive"},"counterexamples":{"cutoff":"A report at the exact deadline counts only under the inclusive rule."}},
+{"id":"daily-window","label":"SYNTHETIC_DEMO_ONLY","left":{"observationWindow":"whole-day"},"right":{"observationWindow":"last-minute"},"counterexamples":{"observationWindow":"An intraday touch can be absent during the final minute."}},
+{"id":"other-omitted","label":"SYNTHETIC_DEMO_ONLY","left":{"other":"included"},"right":{"other":null},"counterexamples":{"other":"An unnamed winner can leave the second outcome mapping unresolved."}},
+{"id":"other-changes","label":"SYNTHETIC_DEMO_ONLY","left":{"other":"fixed"},"right":{"other":"dynamic"},"counterexamples":{"other":"A newly named candidate can leave the dynamic Other bucket."}},
+{"id":"cancelled","label":"SYNTHETIC_DEMO_ONLY","left":{"cancellation":"void"},"right":{"cancellation":"no"},"counterexamples":{"cancellation":"A cancelled event can produce a refund or a No resolution."}},
+{"id":"postponed","label":"SYNTHETIC_DEMO_ONLY","left":{"postponement":"48 hours"},"right":{"postponement":"7 days"},"counterexamples":{"postponement":"Play resumes after 72 hours, outside only the first window."}},
+{"id":"abandoned","label":"SYNTHETIC_DEMO_ONLY","left":{"cancellation":"void"},"right":{"cancellation":"score-at-stop"},"counterexamples":{"cancellation":"An abandoned match with a leader can yield a leader result only under the second rule."}},
+{"id":"source-index","label":"SYNTHETIC_DEMO_ONLY","left":{"source":"exchange-last"},"right":{"source":"index-fixing"},"counterexamples":{"source":"The venue last trade exceeds the threshold but the index fixing does not."}},
+{"id":"source-revision","label":"SYNTHETIC_DEMO_ONLY","left":{"source":"first-release"},"right":{"source":"revised-release"},"counterexamples":{"source":"A revised release can reverse the initial threshold result."}},
+{"id":"source-fallback","label":"SYNTHETIC_DEMO_ONLY","left":{"source":"agency-only"},"right":{"source":"agency-or-backup"},"counterexamples":{"source":"An unavailable agency feed leaves only the second rule with a backup."}},
+{"id":"oracle-window","label":"SYNTHETIC_DEMO_ONLY","left":{"disputeHours":2},"right":{"disputeHours":24},"counterexamples":{"disputeHours":"A challenge after six hours falls outside only the first window."}},
+{"id":"oracle-restart","label":"SYNTHETIC_DEMO_ONLY","left":{"disputeHours":24},"right":{"disputeHours":48},"counterexamples":{"disputeHours":"A challenge after 36 hours falls outside only the first window."}},
+{"id":"no-oracle-window","label":"SYNTHETIC_DEMO_ONLY","left":{"disputeHours":null},"right":{"disputeHours":24},"counterexamples":{"disputeHours":"Eligibility of a challenge at hour 12 is unknown for the unspecified rule."}},
+{"id":"regulation-only","label":"SYNTHETIC_DEMO_ONLY","left":{"observationWindow":"regulation"},"right":{"observationWindow":"regulation-plus-overtime"},"counterexamples":{"observationWindow":"An overtime goal can count only under the second rule."}},
+{"id":"time-unset","label":"SYNTHETIC_DEMO_ONLY","left":{"timeZone":null},"right":{"timeZone":"UTC"},"counterexamples":{"timeZone":"A timestamp around midnight needs an explicit zone on the first side."}},
+{"id":"payout-tie","label":"SYNTHETIC_DEMO_ONLY","left":{"tie":"split"},"right":{"tie":"void"},"counterexamples":{"tie":"A tie can divide the payout or return the stake."}},
+{"id":"identical","label":"SYNTHETIC_DEMO_ONLY","left":{"threshold":">=25"},"right":{"threshold":">=25"},"counterexamples":{"threshold":""}},
+{"id":"fed-dec-2026","label":"SYNTHETIC_DEMO_ONLY","left":{"rateMapping":"ceil25"},"right":{"rateMapping":"exact25"},"scenarioBps":12.5,"sources":["https://polymarket.com/event/fed-decision-in-december-20260729232808632","https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec"]}
+]
